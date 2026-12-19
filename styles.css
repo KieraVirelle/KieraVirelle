@@ -3121,6 +3121,24 @@ p {
   transition: transform 220ms ease, filter 220ms ease;
 }
 
+.housing-art .project-thumb {
+  min-height: 0;
+}
+
+.housing-art .project-thumb img {
+  position: static;
+  display: block;
+  height: auto;
+}
+
+.housing-art .project-thumb::before {
+  content: none;
+}
+
+.housing-art .project-thumb:is(:hover, :focus-visible) img {
+  transform: none;
+}
+
 .project-thumb img.missing {
   display: none;
 }
