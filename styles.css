@@ -1136,6 +1136,7 @@ body:not([data-active-tab="about"]) .desk-star {
 
 #portfolio,
 #flyers,
+#frames,
 #plugins,
 #pricing,
 #reviews,
@@ -1145,6 +1146,7 @@ body:not([data-active-tab="about"]) .desk-star {
 
 #portfolio::before,
 #flyers::before,
+#frames::before,
 #plugins::before,
 #pricing::before,
 #reviews::before,
@@ -1174,6 +1176,7 @@ body:not([data-active-tab="about"]) .desk-star {
   content: "\2726";
 }
 
+#frames::before,
 #flyers::before {
   content: "\2665";
 }
@@ -2114,6 +2117,7 @@ p {
 
 #portfolio .panel-heading,
 #flyers .panel-heading,
+#frames .panel-heading,
 #pricing .panel-heading,
 #reviews .panel-heading,
 #plugins .panel-heading {
@@ -2127,6 +2131,7 @@ p {
 #pricing .panel-heading h2,
 #reviews .panel-heading h2,
 #flyers .panel-heading h2,
+#frames .panel-heading h2,
 #plugins .panel-heading h2 {
   position: relative;
   max-width: none;
@@ -3570,6 +3575,50 @@ p {
   font-weight: 900;
   padding: 0.45rem 0.75rem;
   text-shadow: 1px 1px 0 var(--deep-line);
+}
+
+.frame-gallery {
+  display: grid;
+  margin-bottom: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+
+.frame-gallery .media-open {
+  overflow: hidden;
+  border: 3px solid var(--deep-line);
+  border-radius: 1rem;
+  box-shadow: 0.3rem 0.3rem 0 #f7add5;
+}
+
+.frame-gallery img,
+body[data-active-tab="frames"] .lightbox-media img {
+  background: repeating-conic-gradient(#393043 0 25%, #473c51 0 50%) 0 0 / 24px 24px;
+}
+
+.frame-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.frame-portraits {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.frame-gallery span {
+  display: block;
+  padding: 0.75rem;
+  color: var(--deep-line);
+  background: #ffedf7;
+  font-weight: 900;
+}
+
+@media (max-width: 640px) {
+  .frame-portraits {
+    grid-template-columns: 1fr;
+  }
 }
 
 .lightbox-media {
